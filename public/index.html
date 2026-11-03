@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>It's Time · Know when to go</title>
+  <meta name="description" content="A weather web app that finds the best hours to be outside for running, cycling or a photo walk.">
+  <meta name="theme-color" content="#0B1B3F">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- The main font starts loading early, so the text does not change style while the page opens -->
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- type="module" allows import/export in the JavaScript files; the script runs after the HTML is read -->
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Hidden link that appears with the Tab key and jumps past the header to the content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+ 
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="/">
+        <img src="assets/logo.svg" alt="It's Time" width="142" height="48">
+      </a>
+ 
+      <!-- City search: js/app.js shows the suggestions in the list below -->
+      <div class="search">
+        <label for="search-input" class="visually-hidden">Search for a city</label>
+        <div class="search__field">
+          <svg class="search__icon" aria-hidden="true"><use href="assets/icons.svg#ui-search"></use></svg>
+          <input id="search-input" class="search__input" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Search a city…">
+          <span class="spinner search__spinner" hidden></span>
+        </div>
+        <ul id="search-results" class="search__results" hidden></ul>
+        <p id="search-message" class="search__message" hidden></p>
+      </div>
+ 
+      <!-- °C / °F switch: js/app.js reads data-unit and sets aria-pressed on the active button -->
+      <div class="unit-toggle">
+        <button type="button" data-unit="C" aria-pressed="true">°C</button>
+        <button type="button" data-unit="F" aria-pressed="false">°F</button>
+      </div>
+    </div>
+  </header>
+ 
+  <main id="main" class="layout">
+    <!-- Current weather for the selected city (filled by js/ui.js) -->
+    <section id="now" class="now">
+      <div class="now__welcome">
+        <h1 id="now-title" class="now__welcome-title">Don’t just check the weather. Know when to go.</h1>
+        <p class="now__welcome-text">Search for a city to see the forecast and the best hours for a run, a bike ride or a photo walk.</p>
+      </div>
+    </section>
+ 
+    <!-- The core feature: best time window for an activity -->
+    <section id="best" class="best card">
+      <div class="best__head">
+        <h2 id="best-title" class="card__title">Best time to go</h2>
+        <div class="activity">
+          <button type="button" class="activity__btn" data-activity="run" aria-pressed="true">
+            <svg aria-hidden="true"><use href="assets/icons.svg#ui-footprints"></use></svg><span>Run</span>
+          </button>
+          <button type="button" class="activity__btn" data-activity="cycle" aria-pressed="false">
+            <svg aria-hidden="true"><use href="assets/icons.svg#ui-bike"></use></svg><span>Cycle</span>
+          </button>
+          <button type="button" class="activity__btn" data-activity="photo" aria-pressed="false">
+            <svg aria-hidden="true"><use href="assets/icons.svg#ui-camera"></use></svg><span>Photo walk</span>
+          </button>
+        </div>
+      </div>
+      <div id="best-body" class="best__body">
+        <p class="placeholder">Pick a city first, then choose what you want to do.</p>
+      </div>
+    </section>
+ 
+    <!-- Saved cities (stored in the back-end database) -->
+    <section id="favorites" class="favorites panel">
+      <h2 id="fav-title" class="panel__title">
+        <svg aria-hidden="true"><use href="assets/icons.svg#ui-star"></use></svg> Saved cities
+      </h2>
+      <ul id="favorites-list" class="favorites__list"></ul>
+      <p id="favorites-empty" class="favorites__empty" hidden>No saved cities yet. Search for one and tap <strong>Save</strong>.</p>
+    </section>
+ 
+    <!-- 7-day forecast (filled by js/ui.js) -->
+    <section id="forecast" class="forecast panel">
+      <h2 id="forecast-title" class="panel__title">
+        <svg aria-hidden="true"><use href="assets/icons.svg#ui-clock"></use></svg> Next 7 days
+      </h2>
+      <div id="forecast-body"><p class="placeholder">The 7-day forecast appears here.</p></div>
+    </section>
+  </main>
+ 
+  <!-- Credit for the weather data, required by the Open-Meteo licence (CC BY 4.0) -->
+  <footer class="site-footer">
+    <p>Weather data by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a>
+      (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>).</p>
+  </footer>
+</body>
+</html>
