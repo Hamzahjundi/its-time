@@ -22,24 +22,62 @@ the best 2 hours for a run, a bike ride or a photo walk.
 A normal weather app shows numbers, and you have to work out yourself when it is a good time to go outside.
 It's Time does this for you: it gives every hour a score from 0 to 100 and shows the best time straight away.
 
-## Getting started
+## Requirements
 
-You need [Node.js](https://nodejs.org) 22 or newer and an internet connection. No API key is needed.
+- [Node.js](https://nodejs.org) **22 or newer** (check with `node -v`). npm comes with Node.js.
+- Git, to download the code
+- An internet connection, for the weather data
+- No API key, no account and no database server are needed
+
+## Installation
 
 ```bash
 git clone https://github.com/Hamzahjundi/its-time.git
 cd its-time
 npm install
+```
+
+## Configuration (optional)
+
+The app works without any configuration. To change a setting, create a `.env` file
+in the `its-time` folder by copying the example file:
+
+```bash
+# Windows (PowerShell)
+Copy-Item .env.example .env
+
+# macOS / Linux
+cp .env.example .env
+```
+
+Then edit the values in `.env`. The app reads this file when it starts.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PORT` | `3000` | The port the server listens on. With `PORT=3001` the app runs at <http://localhost:3001>. |
+| `DB_FILE` | `data/its-time.db` | Where the SQLite database file is stored. The folder is created automatically. |
+| `OPEN_METEO_FORECAST_URL` | Open-Meteo forecast API | Only needed to point the app at a test server. |
+| `OPEN_METEO_GEOCODING_URL` | Open-Meteo geocoding API | Only needed to point the app at a test server. |
+
+The `.env` file is listed in `.gitignore`, so it is never uploaded to GitHub.
+Environment variables set in the terminal work as well and take priority over the `.env` file.
+
+## Running the app
+
+```bash
 npm start
 ```
 
-Open <http://localhost:3000> in your browser. Stop the app with `Ctrl + C`.
+Open <http://localhost:3000> in your browser (or the port you set in `.env`).
+Stop the app with `Ctrl + C`.
 
-Run the tests with:
+## Running the tests
 
 ```bash
 npm test
 ```
+
+The tests run offline: they use sample Open-Meteo data from `tests/fixtures` and a temporary database in memory.
 
 ## How it is built
 
@@ -60,7 +98,7 @@ More details:
 | Problem | Fix |
 |---|---|
 | `npm install` fails | Check your Node.js version with `node -v`. It must be 22 or newer. |
-| Port 3000 is already in use | In PowerShell: `$env:PORT=3001; npm start` |
+| Port 3000 is already in use | Set `PORT=3001` in your `.env` file (see [Configuration](#configuration-optional)), then run `npm start` again. |
 | "The weather service is not reachable" | Check your internet connection. |
 
 ## Credits

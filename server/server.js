@@ -1,6 +1,20 @@
 // server.js
 // Starts the It's Time back-end with "npm start"; the app then runs at http://localhost:3000.
 
+// Optional settings from a .env file (see .env.example and the README).
+// This must happen before routes.js is loaded, because database.js and
+// weather.js read their settings when they are loaded.
+// Only on "npm start": the tests set their own settings.
+// process.loadEnvFile is built into Node.js, so no extra library is needed.
+if (require.main === module) {
+  try {
+    process.loadEnvFile(); // reads ".env" in the folder where "npm start" runs
+  } catch (err) {
+    // No .env file is fine: the default settings are used.
+    if (err.code !== 'ENOENT') throw err;
+  }
+}
+
 const path = require('path');
 const express = require('express');
 const routes = require('./routes');
