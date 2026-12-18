@@ -42,7 +42,7 @@ flowchart LR
 | Front-end | `public/js/app.js`      | Reacts to clicks and typing               |
 | Front-end | `public/js/api.js`      | Sends requests to the back-end            |
 | Front-end | `public/js/ui.js`       | Draws the page                            |
-| API       | `server/server.js`      | Starts the app, handles errors            |
+| API       | `server/server.js`      | Starts the app, reads `.env`, handles errors |
 | API       | `server/routes.js`      | The 6 endpoints, input checks             |
 | Weather   | `server/weather.js`     | Gets data from Open-Meteo, uses the cache |
 | Scoring   | `server/scoring.js`     | Scores each hour, finds the best 2 hours  |
@@ -119,6 +119,7 @@ weather_cache (cache_key TEXT PRIMARY KEY, payload TEXT /* JSON */, fetched_at I
 | 5 back-end files, one job each   | Short files, one per part of the concept          |
 | `server.js` starts only when run | Tests can load the app without a real server      |
 | `DB_FILE` setting                | Tests use a temporary in-memory database          |
+| Optional `.env` file             | Port and other settings without changing code (see README) |
 | Times kept as text               | Lisbon's forecast shows Lisbon's time             |
 | `textContent`, not `innerHTML`   | Text can never run as code (no XSS)               |
 | `?` placeholders in SQL          | Input can't change a query (no SQL injection)     |

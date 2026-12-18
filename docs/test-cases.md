@@ -1,7 +1,7 @@
 # Test cases
 
 Run all automatic tests with `npm test` (15 tests).
-`npx jest --coverage` also shows how much of the back-end code the tests run (about 90 %).
+`npx jest --coverage` also shows how much of the back-end code the tests run (89 % of the lines).
 
 ## Test data
 
