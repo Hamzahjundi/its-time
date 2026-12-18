@@ -52,12 +52,13 @@ function scoreHour(hour, profile) {
 }
 
 // Finds the block of `size` hours in a row with the highest average score.
+// `firstStart` is the earliest position a window may start at (see rankHours).
 // Returns { start, end, average } (end is not included) or null.
-function findBestWindow(scores, size = WINDOW_HOURS) {
+function findBestWindow(scores, size = WINDOW_HOURS, firstStart = 0) {
   let best = null;
 
   // Try every possible start hour and compute the average of the next `size` hours.
-  for (let start = 0; start + size <= scores.length; start++) {
+  for (let start = firstStart; start + size <= scores.length; start++) {
     const block = scores.slice(start, start + size);
     const average = block.reduce((sum, score) => sum + score, 0) / size;
 
@@ -92,11 +93,15 @@ function addOneHour(time) {
 }
 
 // Scores a list of hours and describes the best window, ready to send to the browser.
-function rankHours(hours, activity) {
+// The list starts with the current hour. If that hour has already begun
+// (e.g. it is 14:45), the best window may only start at the next full hour,
+// so the app never recommends a time that is partly in the past.
+function rankHours(hours, activity, hourHasStarted = false) {
   const profile = PROFILES[activity];
   const scored = hours.map((hour) => ({ ...hour, score: scoreHour(hour, profile) }));
 
-  const window = findBestWindow(scored.map((hour) => hour.score));
+  const firstStart = hourHasStarted ? 1 : 0;
+  const window = findBestWindow(scored.map((hour) => hour.score), WINDOW_HOURS, firstStart);
   if (!window) return { hours: scored, best: null };
 
   const inWindow = scored.slice(window.start, window.end);

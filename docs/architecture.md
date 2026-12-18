@@ -83,7 +83,8 @@ for each condition outside the range:
 | 40 or more  | Fair   |
 | below 40    | Poor   |
 
-The best time is the 2 hours in a row with the highest average score.
+The best time is the 2 hours in a row with the highest average score. It always starts at a full hour
+that has not begun yet (at 14:45 the earliest start is 15:00), so it is never partly in the past.
 
 Example (running): 21 °C, 30 % rain chance, 15 km/h wind → 100 − 12 − 10 = **78 points**.
 This is checked by unit test U2.

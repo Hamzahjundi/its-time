@@ -1,6 +1,6 @@
 # Test cases
 
-Run all automatic tests with `npm test` (15 tests).
+Run all automatic tests with `npm test` (16 tests).
 `npx jest --coverage` also shows how much of the back-end code the tests run (89 % of the lines).
 
 ## Test data
@@ -22,6 +22,7 @@ Run all automatic tests with `npm test` (15 tests).
 | U4 | After dark: running / photo walk                    | 85 / 0 points                         | ✅Pass   |
 | U5 | Best 2 hours in the scores [50, 60, 90, 95, 40]     | Positions 2–3, average 93             | ✅Pass   |
 | U6 | Two equally good windows                            | The earlier one is chosen             | ✅Pass   |
+| U7 | It is 14:45: the 14:00 hour has already begun       | The window starts at 15:00 or later   | ✅Pass   |
 
 ## API tests (`tests/api.test.js`, real HTTP requests with Supertest)
 
@@ -60,5 +61,5 @@ Checked by hand in desktop browser, and in phone.
 
 ```
 Test Suites: 2 passed, 2 total
-Tests:       15 passed, 15 total
+Tests:       16 passed, 16 total
 ```

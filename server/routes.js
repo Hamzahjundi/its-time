@@ -82,7 +82,10 @@ router.get('/best-window', async (req, res) => {
 
   const raw = await weather.getForecast(lat, lon);
   const hours = weather.getHours(raw, LOOKAHEAD_HOURS);
-  const { hours: scoredHours, best } = rankHours(hours, activity);
+  // The current time is e.g. "2026-10-17T14:45". If it is not exactly on the hour,
+  // the current hour has already started and is not offered as a start time.
+  const hourHasStarted = !raw.current.time.endsWith(':00');
+  const { hours: scoredHours, best } = rankHours(hours, activity, hourHasStarted);
   const profile = PROFILES[activity];
 
   res.json({

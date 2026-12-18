@@ -37,3 +37,10 @@ test('U6: if two windows are equally good, the earlier one wins', () => {
   // Blocks 0-1 and 3-4 both average 80; the window starting at 0 is kept.
   expect(findBestWindow([80, 80, 10, 80, 80]).start).toBe(0);
 });
+ 
+test('U7: a window never starts in an hour that has already begun', () => {
+  // Without a limit, positions 0-1 (average 100) would win. With firstStart = 1
+  // (the current hour has started), the best window is positions 1-2 (average 95).
+  expect(findBestWindow([100, 100, 90, 0])).toEqual({ start: 0, end: 2, average: 100 });
+  expect(findBestWindow([100, 100, 90, 0], 2, 1)).toEqual({ start: 1, end: 3, average: 95 });
+});
